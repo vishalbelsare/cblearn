@@ -9,7 +9,7 @@ from cblearn.embedding._base import TripletEmbeddingMixin
 from cblearn.embedding._torch_utils import assert_torch_is_available, torch_device
 
 
-class OENN(BaseEstimator, TripletEmbeddingMixin):
+class OENN(TripletEmbeddingMixin, BaseEstimator):
     """ Ordinal Embedding Neural Network (OENN).
 
         OENN [1]_ learns a dense neural network, that maps from the
@@ -104,6 +104,7 @@ class OENN(BaseEstimator, TripletEmbeddingMixin):
         Returns:
             self.
         """
+        self._validate_n_components()
         self.fit_X_ = utils.check_query(X, result_format='list-order')  # for data validation in .transform
         triplets = utils.check_query_response(X, y, result_format='list-order')
         self.n_features_in_ = 3

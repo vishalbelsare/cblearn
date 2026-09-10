@@ -11,7 +11,7 @@ from cblearn.embedding._base import TripletEmbeddingMixin
 from cblearn.embedding._torch_utils import assert_torch_is_available, torch_minimize
 
 
-class SOE(BaseEstimator, TripletEmbeddingMixin):
+class SOE(TripletEmbeddingMixin, BaseEstimator):
     """ Soft Ordinal Embedding (SOE).
 
         SOE [1]_ is minimizing the soft objective as a smooth relaxation of the triplet error.
@@ -121,6 +121,7 @@ class SOE(BaseEstimator, TripletEmbeddingMixin):
         Returns:
             self.
         """
+        self._validate_n_components()
         self.fit_X_ = utils.check_query(X, result_format='list-order')  # for data validation in .transform
         queries = utils.check_query_response(X, y, result_format='list-order')
         self.n_features_in_ = 3

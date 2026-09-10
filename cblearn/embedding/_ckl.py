@@ -11,7 +11,7 @@ from cblearn.embedding._base import TripletEmbeddingMixin
 from cblearn.embedding import _torch_utils
 
 
-class CKL(BaseEstimator, TripletEmbeddingMixin):
+class CKL(TripletEmbeddingMixin, BaseEstimator):
     """ Crowd Kernel Learning (CKL) embedding kernel for triplet data.
 
         CKL [1]_ searches for an Euclidean representation of objects.
@@ -102,6 +102,7 @@ class CKL(BaseEstimator, TripletEmbeddingMixin):
         Returns:
             self.
         """
+        self._validate_n_components()
         self.fit_X_ = utils.check_query(X, result_format='list-order')  # for data validation in .transform
         triplets = utils.check_query_response(X, y, result_format='list-order')
         self.n_features_in_ = 3

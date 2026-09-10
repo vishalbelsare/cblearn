@@ -9,7 +9,7 @@ from cblearn.embedding._base import TripletEmbeddingMixin
 from cblearn.embedding import _torch_utils
 
 
-class FORTE(BaseEstimator, TripletEmbeddingMixin):
+class FORTE(TripletEmbeddingMixin, BaseEstimator):
     """ Fast Ordinal Triplet Embedding (FORTE).
 
         FORTE [1]_ minimizes a kernel version of the triplet hinge soft objective
@@ -87,6 +87,7 @@ class FORTE(BaseEstimator, TripletEmbeddingMixin):
         Returns:
             self.
         """
+        self._validate_n_components()
         self.fit_X_ = utils.check_query(X, result_format='list-order')  # for data validation in .transform
         triplets = utils.check_query_response(X, y, result_format='list-order')
         self.n_features_in_ = 3

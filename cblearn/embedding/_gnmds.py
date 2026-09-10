@@ -11,7 +11,7 @@ from cblearn.embedding._base import TripletEmbeddingMixin
 from cblearn.embedding import _torch_utils
 
 
-class GNMDS(BaseEstimator, TripletEmbeddingMixin):
+class GNMDS(TripletEmbeddingMixin, BaseEstimator):
     """ Generalized Non-metric Multidimensional Scaling (GNMDS).
 
         Embedding estimator for triplet and quadruplet data (currently only triplet data is implemented).
@@ -107,6 +107,7 @@ class GNMDS(BaseEstimator, TripletEmbeddingMixin):
         Returns:
             self.
         """
+        self._validate_n_components()
         self.fit_X_ = utils.check_query(X, result_format='list-order')  # for data validation in .transform
         triplets = utils.check_query_response(X, y, result_format='list-order')
         self.n_features_in_ = 3
